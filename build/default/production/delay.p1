@@ -1,0 +1,93 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"10 delay.c
+[; ;delay.c: 10: void delay_us(unsigned int us)
+[v _delay_us `(v ~T0 @X0 1 ef1`ui ]
+"11
+[; ;delay.c: 11: {
+{
+[e :U _delay_us ]
+"10
+[; ;delay.c: 10: void delay_us(unsigned int us)
+[v _us `ui ~T0 @X0 1 r1 ]
+"11
+[; ;delay.c: 11: {
+[f ]
+"12
+[; ;delay.c: 12:     volatile unsigned int i;
+[v _i `Vui ~T0 @X0 1 a ]
+"14
+[; ;delay.c: 14:     while(us--)
+[e $U 2  ]
+[e :U 3 ]
+"15
+[; ;delay.c: 15:     {
+{
+"16
+[; ;delay.c: 16:         for(i = 0; i < 2; i++);
+{
+[e = _i -> -> 0 `i `ui ]
+[e $ < _i -> -> 2 `i `ui 5  ]
+[e $U 6  ]
+[e :U 5 ]
+[e ++ _i -> -> 1 `i `Vui ]
+[e $ < _i -> -> 2 `i `ui 5  ]
+[e :U 6 ]
+}
+"17
+[; ;delay.c: 17:     }
+}
+[e :U 2 ]
+"14
+[; ;delay.c: 14:     while(us--)
+[e $ != -- _us -> -> 1 `i `ui -> -> 0 `i `ui 3  ]
+[e :U 4 ]
+"18
+[; ;delay.c: 18: }
+[e :UE 1 ]
+}
+"20
+[; ;delay.c: 20: void delay_ms(unsigned int ms)
+[v _delay_ms `(v ~T0 @X0 1 ef1`ui ]
+"21
+[; ;delay.c: 21: {
+{
+[e :U _delay_ms ]
+"20
+[; ;delay.c: 20: void delay_ms(unsigned int ms)
+[v _ms `ui ~T0 @X0 1 r1 ]
+"21
+[; ;delay.c: 21: {
+[f ]
+"22
+[; ;delay.c: 22:     volatile unsigned int i;
+[v _i `Vui ~T0 @X0 1 a ]
+"24
+[; ;delay.c: 24:     while(ms--)
+[e $U 9  ]
+[e :U 10 ]
+"25
+[; ;delay.c: 25:     {
+{
+"26
+[; ;delay.c: 26:         for(i = 0; i < 500; i++);
+{
+[e = _i -> -> 0 `i `ui ]
+[e $ < _i -> -> 500 `i `ui 12  ]
+[e $U 13  ]
+[e :U 12 ]
+[e ++ _i -> -> 1 `i `Vui ]
+[e $ < _i -> -> 500 `i `ui 12  ]
+[e :U 13 ]
+}
+"27
+[; ;delay.c: 27:     }
+}
+[e :U 9 ]
+"24
+[; ;delay.c: 24:     while(ms--)
+[e $ != -- _ms -> -> 1 `i `ui -> -> 0 `i `ui 10  ]
+[e :U 11 ]
+"28
+[; ;delay.c: 28: }
+[e :UE 8 ]
+}
